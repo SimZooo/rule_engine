@@ -1,0 +1,24 @@
+protocol: "DHCP"
+
+ports: [67, 68]
+
+conditions:
+  # Op
+  - condition_type: starts_with
+    value: [1, 2]
+  # Htype
+  - condition_type: offset_eq
+    value: [1, 6]
+    offset: 1
+  # Hlen
+  - condition_type: conditional_eq
+    when:
+      offset: 0
+      value: [1]
+    then:
+      offset: 2
+      value: [6]
+  # Magic number
+  - condition_type: offset_eq_exact
+    offset: 236
+    value: [0x63, 0x82, 0x53, 0x63]

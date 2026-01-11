@@ -1,0 +1,3 @@
+Next:
+    Read PCAP files (for testing), pcap lib
+    Cache equality operations for when, then?

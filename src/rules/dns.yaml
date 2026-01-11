@@ -1,0 +1,20 @@
+protocol: "DNS"
+
+transport_type: ["UDP"]
+ports: [53]
+
+conditions:
+  # QR (flag) check
+  - condition_type: offset_eq
+    offset: 4
+    value: [0, 1]
+  # Check Zero field
+  - condition_type: offset_bits_eq
+    offset: 24
+    value: [0, 0, 0]
+    length: 3
+  # Check opcode
+  - condition_type: offset_bits_eq
+    offset: 16
+    value: [[0, 0, 0, 0], [0, 0, 0, 1], [0, 0, 1, 0]]
+    length: 4
